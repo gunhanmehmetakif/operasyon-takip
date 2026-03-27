@@ -1,10 +1,22 @@
+-- CreateEnum
+CREATE TYPE "Role" AS ENUM ('admin', 'worker');
+
+-- CreateEnum
+CREATE TYPE "Priority" AS ENUM ('low', 'medium', 'high', 'critical');
+
+-- CreateEnum
+CREATE TYPE "OperationStatus" AS ENUM ('draft', 'in_progress', 'completed', 'cancelled');
+
+-- CreateEnum
+CREATE TYPE "StepStatus" AS ENUM ('pending', 'active', 'completed');
+
 -- CreateTable
 CREATE TABLE "User" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "password" TEXT NOT NULL,
-    "role" TEXT NOT NULL DEFAULT 'worker',
+    "role" "Role" NOT NULL DEFAULT 'worker',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -16,8 +28,8 @@ CREATE TABLE "Operation" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "description" TEXT,
-    "priority" TEXT NOT NULL DEFAULT 'medium',
-    "status" TEXT NOT NULL DEFAULT 'draft',
+    "priority" "Priority" NOT NULL DEFAULT 'medium',
+    "status" "OperationStatus" NOT NULL DEFAULT 'draft',
     "createdBy" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -32,7 +44,7 @@ CREATE TABLE "Step" (
     "title" TEXT NOT NULL,
     "description" TEXT,
     "order" INTEGER NOT NULL,
-    "status" TEXT NOT NULL DEFAULT 'pending',
+    "status" "StepStatus" NOT NULL DEFAULT 'pending',
     "assignedTo" TEXT NOT NULL,
     "completedAt" TIMESTAMP(3),
     "completedBy" TEXT,
