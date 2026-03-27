@@ -1,0 +1,89 @@
+// Prisma şema tanımları — Operasyon Takip Sistemi
+// Veritabanı: SQLite (geliştirme), PostgreSQL (production)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Kullanıcı modeli (admin ve işçi)
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(worker)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // İlişkiler
+  createdOperations Operation[] @relation("OperationCreator")
+  assignedSteps     Step[]      @relation("StepAssignee")
+  completedSteps    Step[]      @relation("StepCompleter")
+}
+
+// Operasyon modeli
+model Operation {
+  id          String          @id @default(cuid())
+  title       String
+  description String?
+  priority    Priority        @default(medium)
+  status      OperationStatus @default(draft)
+  createdBy   String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  // İlişkiler
+  creator User   @relation("OperationCreator", fields: [createdBy], references: [id])
+  steps   Step[]
+}
+
+// Adım modeli
+model Step {
+  id          String     @id @default(cuid())
+  operationId String
+  title       String
+  description String?
+  order       Int
+  status      StepStatus @default(pending)
+  assignedTo  String
+  completedAt DateTime?
+  completedBy String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // İlişkiler
+  operation Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  assignee  User      @relation("StepAssignee", fields: [assignedTo], references: [id])
+  completer User?     @relation("StepCompleter", fields: [completedBy], references: [id])
+}
+
+// Enum tanımları
+enum Role {
+  admin
+  worker
+}
+
+enum Priority {
+  low
+  medium
+  high
+  critical
+}
+
+enum OperationStatus {
+  draft
+  in_progress
+  completed
+  cancelled
+}
+
+enum StepStatus {
+  pending
+  active
+  completed
+}
