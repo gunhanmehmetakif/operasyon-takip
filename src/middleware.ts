@@ -10,7 +10,7 @@ const { auth } = NextAuth(authConfig)
 export default auth((req) => {
   const { nextUrl, auth: session } = req
   const isLoggedIn = !!session?.user
-  const userRole = (session?.user as Record<string, unknown>)?.role as string | undefined
+  const userRole = (session?.user as unknown as Record<string, unknown>)?.role as string | undefined
 
   const isOnAdminRoute = nextUrl.pathname.startsWith('/dashboard/admin')
   const isOnWorkerRoute = nextUrl.pathname.startsWith('/dashboard/worker')
