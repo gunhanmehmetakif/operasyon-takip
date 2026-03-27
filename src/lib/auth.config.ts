@@ -13,23 +13,22 @@ export const authConfig = {
   providers: [],
   callbacks: {
     /** JWT callback — token'daki role bilgisini korur (edge-uyumlu) */
-    jwt({ token, user }: { token: Record<string, unknown>; user?: Record<string, unknown> }) {
+    jwt({ token, user }) {
       if (user) {
-        token.id = user.id as string
-        token.role = user.role as string
+        token.id = (user as Record<string, unknown>).id as string
+        token.role = (user as Record<string, unknown>).role as string
       }
       return token
     },
     /** Session callback — token'dan session'a bilgi aktar */
-    session({ session, token }: { session: Record<string, unknown>; token: Record<string, unknown> }) {
-      const user = session.user as Record<string, unknown> | undefined
-      if (token && user) {
-        user.id = token.id as string
-        user.role = token.role as string
+    session({ session, token }) {
+      if (token && session.user) {
+        (session.user as Record<string, unknown>).id = token.id as string
+        (session.user as Record<string, unknown>).role = token.role as string
       }
       return session
     },
-    authorized({ auth, request: { nextUrl } }: { auth: Record<string, unknown> | null; request: { nextUrl: URL } }) {
+    authorized({ auth, request: { nextUrl } }) {
       const user = auth?.user as Record<string, unknown> | undefined
       const isLoggedIn = !!user
       const isOnDashboard = nextUrl.pathname.startsWith('/dashboard')
