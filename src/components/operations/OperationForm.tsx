@@ -89,16 +89,17 @@ export function OperationForm({ operation, mode }: OperationFormProps) {
         {...register('priority')}
       />
 
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col gap-3 pt-2 lg:flex-row">
         <Button
           type="button"
           variant="secondary"
           onClick={() => router.back()}
           disabled={isSubmitting}
+          className="min-h-11 w-full lg:min-h-0 lg:w-auto"
         >
           İptal
         </Button>
-        <Button type="submit" isLoading={isSubmitting}>
+        <Button type="submit" isLoading={isSubmitting} className="min-h-11 w-full lg:min-h-0 lg:w-auto">
           {mode === 'create' ? 'Operasyon Oluştur' : 'Değişiklikleri Kaydet'}
         </Button>
       </div>

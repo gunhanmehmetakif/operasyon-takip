@@ -22,7 +22,7 @@ const statusVariantMap = {
 
 export function StepCard({ step, stepNumber, isLast }: StepCardProps) {
   return (
-    <div className="flex gap-4">
+    <div className="flex min-w-0 gap-2 lg:gap-4">
       {/* Zaman çizgisi */}
       <div className="flex flex-col items-center">
         <div
@@ -50,14 +50,14 @@ export function StepCard({ step, stepNumber, isLast }: StepCardProps) {
       {/* Kart içeriği */}
       <div
         className={cn(
-          'flex-1 mb-4 p-4 rounded-xl border',
+          'min-w-0 flex-1 mb-4 p-3 lg:p-4 rounded-xl border',
           step.status === 'active' && 'border-blue-300 bg-blue-50 shadow-sm',
           step.status === 'completed' && 'border-green-200 bg-green-50',
           step.status === 'pending' && 'border-gray-200 bg-white opacity-75'
         )}
       >
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <h4 className="font-semibold text-gray-900 text-sm">{step.title}</h4>
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 mb-1">
+          <h4 className="min-w-0 font-semibold text-gray-900 text-sm break-words">{step.title}</h4>
           <Badge variant={statusVariantMap[step.status]}>
             {STEP_STATUS_LABELS[step.status]}
           </Badge>

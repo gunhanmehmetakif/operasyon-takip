@@ -82,13 +82,13 @@ export function StepForm({ operationId, workers, onSuccess, onCancel }: StepForm
         {...register('assignedTo')}
       />
 
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 lg:flex-row">
         {onCancel && (
-          <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
+          <Button type="button" variant="ghost" size="sm" onClick={onCancel} className="min-h-11 w-full lg:min-h-0 lg:w-auto">
             İptal
           </Button>
         )}
-        <Button type="submit" size="sm" isLoading={isSubmitting}>
+        <Button type="submit" size="sm" isLoading={isSubmitting} className="min-h-11 w-full lg:min-h-0 lg:w-auto">
           Adım Ekle
         </Button>
       </div>

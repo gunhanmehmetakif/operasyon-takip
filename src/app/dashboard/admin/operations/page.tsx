@@ -23,14 +23,14 @@ export default async function OperationsPage({ searchParams }: OperationsPagePro
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col gap-3 mb-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Operasyonlar</h1>
           <p className="text-gray-500 text-sm mt-1">{operations.length} operasyon listeleniyor</p>
         </div>
         <Link
           href="/dashboard/admin/operations/new"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+          className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors lg:min-h-0"
         >
           ➕ Yeni Operasyon
         </Link>

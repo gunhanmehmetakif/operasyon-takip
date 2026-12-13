@@ -104,11 +104,13 @@ export function LoginForm() {
           </form>
 
           {/* Demo bilgisi */}
-          <div className="mt-6 p-3 bg-blue-50 rounded-lg border border-blue-100">
-            <p className="text-xs text-blue-700 font-medium mb-1">Demo Hesapları</p>
-            <p className="text-xs text-blue-600">Yönetici: admin@example.com / admin123</p>
-            <p className="text-xs text-blue-600">İşçi: worker1@example.com / worker123</p>
-          </div>
+          {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' && (
+            <div className="mt-6 p-3 bg-blue-50 rounded-lg border border-blue-100">
+              <p className="text-xs text-blue-700 font-medium mb-1">Demo Hesapları</p>
+              <p className="text-xs text-blue-600">Yönetici: admin@example.com / admin123</p>
+              <p className="text-xs text-blue-600">İşçi: worker1@example.com / worker123</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

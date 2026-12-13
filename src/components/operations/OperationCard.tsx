@@ -20,13 +20,13 @@ export function OperationCard({ operation }: OperationCardProps) {
   return (
     <Link
       href={`/dashboard/admin/operations/${operation.id}`}
-      className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition-all duration-150"
+      className="block min-w-0 p-4 lg:p-5 bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition-all duration-150"
     >
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <h3 className="font-semibold text-gray-900 text-sm leading-snug line-clamp-2">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 mb-3">
+        <h3 className="min-w-0 font-semibold text-gray-900 text-sm leading-snug line-clamp-2 break-words">
           {operation.title}
         </h3>
-        <div className="flex gap-2 shrink-0">
+        <div className="flex flex-wrap gap-2 shrink-0 lg:flex-nowrap">
           <PriorityBadge priority={operation.priority} />
           <OperationStatusBadge status={operation.status} />
         </div>
@@ -57,8 +57,8 @@ export function OperationCard({ operation }: OperationCardProps) {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs text-gray-400">
-        <span>Oluşturan: {operation.creator.name}</span>
+      <div className="flex items-center justify-between gap-2 text-xs text-gray-400">
+        <span className="min-w-0 truncate">Oluşturan: {operation.creator.name}</span>
         <span>{formatDate(operation.createdAt)}</span>
       </div>
     </Link>

@@ -30,12 +30,13 @@ const WORKER_NAV: NavItem[] = [
 type SidebarProps = {
   role: Role
   userName: string
+  onNavigate?: () => void
 }
 
 /**
  * Sol kenar çubuğu — admin ve işçi için farklı menüler gösterir
  */
-export function Sidebar({ role, userName }: SidebarProps) {
+export function Sidebar({ role, userName, onNavigate }: SidebarProps) {
   const pathname = usePathname()
   const navItems = role === 'admin' ? ADMIN_NAV : WORKER_NAV
 
@@ -61,8 +62,9 @@ export function Sidebar({ role, userName }: SidebarProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={onNavigate}
                   className={cn(
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
+                    'flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium lg:min-h-0',
                     'transition-colors duration-150',
                     isActive
                       ? 'bg-blue-600 text-white'

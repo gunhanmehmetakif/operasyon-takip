@@ -75,26 +75,28 @@ export function OperationActions({ operationId, status, stepCount }: OperationAc
 
   return (
     <>
-      <div className="flex gap-2">
+      <div className="flex w-full flex-col gap-2 lg:w-auto lg:flex-row">
         {status === 'draft' && (
           <>
             <Button
               variant="primary"
               size="sm"
+              className="min-h-11 w-full lg:min-h-0 lg:w-auto"
               onClick={() => setConfirmAction('start')}
               disabled={stepCount === 0}
               title={stepCount === 0 ? 'Önce adım ekleyin' : undefined}
             >
               🚀 Başlat
             </Button>
-            <a href={`/dashboard/admin/operations/${operationId}/edit`}>
-              <Button variant="secondary" size="sm">
+            <a className="w-full lg:w-auto" href={`/dashboard/admin/operations/${operationId}/edit`}>
+              <Button variant="secondary" size="sm" className="min-h-11 w-full lg:min-h-0 lg:w-auto">
                 ✏️ Düzenle
               </Button>
             </a>
             <Button
               variant="danger"
               size="sm"
+              className="min-h-11 w-full lg:min-h-0 lg:w-auto"
               onClick={() => setConfirmAction('delete')}
             >
               🗑️ Sil
@@ -106,6 +108,7 @@ export function OperationActions({ operationId, status, stepCount }: OperationAc
           <Button
             variant="danger"
             size="sm"
+            className="min-h-11 w-full lg:min-h-0 lg:w-auto"
             onClick={() => setConfirmAction('cancel')}
           >
             ✕ İptal Et

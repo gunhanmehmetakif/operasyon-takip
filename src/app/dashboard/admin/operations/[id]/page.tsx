@@ -42,16 +42,16 @@ export default async function OperationDetailPage({ params }: OperationDetailPag
       </Link>
 
       {/* Başlık ve aksiyon butonları */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div>
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 lg:p-6 mb-6">
+        <div className="flex flex-col gap-4 mb-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 mb-2">
               <OperationStatusBadge status={operation.status} />
               <PriorityBadge priority={operation.priority} />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900">{operation.title}</h1>
+            <h1 className="text-2xl font-bold text-gray-900 break-words">{operation.title}</h1>
             {operation.description && (
-              <p className="text-gray-500 text-sm mt-1">{operation.description}</p>
+              <p className="text-gray-500 text-sm mt-1 break-words">{operation.description}</p>
             )}
           </div>
           <OperationActions
@@ -87,7 +87,7 @@ export default async function OperationDetailPage({ params }: OperationDetailPag
       </div>
 
       {/* Timeline */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 lg:p-6 mb-6">
         <h2 className="font-semibold text-gray-900 mb-4">Adımlar</h2>
         <OperationTimeline steps={operation.steps} />
       </div>
